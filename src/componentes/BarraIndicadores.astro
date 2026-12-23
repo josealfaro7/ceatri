@@ -1,0 +1,17 @@
+---
+import Icono from './Icono.astro';
+import { enlaceWhatsapp, indicadores, saludo } from '../datos/empresa.js';
+---
+<div class="border-b border-marfil/20 bg-petroleo text-sm text-marfil">
+  <div class="contenedor flex items-center justify-between gap-3">
+    <div id="indicadores" class="flex min-h-12 items-center gap-6" data-respaldo={indicadores.fecha}>
+      <ul class="flex gap-3 sm:gap-6" aria-label="Indicadores económicos">
+        {indicadores.valores.map((v) => (
+          <li class:list={['whitespace-nowrap', v.id === 'utm' && 'hidden min-[350px]:block']}>{v.nombre} <span class="font-semibold tabular-nums" data-indicador={v.id}>${v.entero}{v.decimal && <span class="hidden sm:inline">,{v.decimal}</span>}</span></li>
+        ))}
+      </ul>
+      <a class="hidden min-h-12 items-center underline underline-offset-4 lg:flex" href="https://mindicador.cl" target="_blank" rel="noopener">Valores del&nbsp;<span data-fecha>{indicadores.fechaTexto}</span></a>
+    </div>
+    <a class="-mr-3 flex min-h-12 min-w-12 items-center justify-center gap-2 font-semibold text-ocre underline-offset-4 hover:underline sm:mr-0" href={enlaceWhatsapp(saludo)} aria-label="Escribir por WhatsApp"><Icono nombre="whatsapp" /><span class="hidden sm:inline">Escribir por WhatsApp</span></a>
+  </div>
+</div>

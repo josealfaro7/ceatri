@@ -1,0 +1,16 @@
+---
+import Asistente from '../componentes/Asistente.astro';
+import Portada from '../componentes/Portada.astro';
+import Respaldo from '../componentes/Respaldo.astro';
+import SelectorServicios from '../componentes/SelectorServicios.astro';
+import Trayectoria from '../componentes/Trayectoria.astro';
+import { preguntasPortada } from '../datos/servicios.js';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Ceatri | Auditoría tributaria y de condominios en La Serena" tituloCompartir="Cuentas en orden, antes de que pregunte el SII o la asamblea" descripcion="Auditoría tributaria, auditoría de condominios (Ley 21.442) y contabilidad para pymes en La Serena. Conversemos por WhatsApp.">
+  <Portada />
+  <SelectorServicios />
+  <Trayectoria />
+  <Respaldo titulo="Preguntas que se hacen todos" preguntas={preguntasPortada} citas={['guia', 'ley', 'sii']} />
+  <Asistente />
+</Base>

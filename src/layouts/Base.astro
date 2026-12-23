@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/lora/wght.css';
+import '@fontsource-variable/lora/wght-italic.css';
+import '../estilos/global.css';
+import BarraIndicadores from '../componentes/BarraIndicadores.astro';
+import BotonFlotante from '../componentes/BotonFlotante.astro';
+import Encabezado from '../componentes/Encabezado.astro';
+import Paletas from '../componentes/Paletas.astro';
+import Pie from '../componentes/Pie.astro';
+import { empresa, paletas } from '../datos/empresa.js';
+import { absoluta, esVistaPrevia, ruta } from '../datos/rutas.js';
+import { servicios } from '../datos/servicios.js';
+
+const { titulo, descripcion, tituloCompartir = titulo, esquemas = [], indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const imagen = absoluta('/og.jpg', Astro.site);
+const tema = paletas.find((p) => p.id === empresa.paleta).fondo;
+const negocio = {
+  '@type': 'AccountingService',
+  '@id': absoluta('/#empresa', Astro.site),
+  name: empresa.nombre,
+  url: absoluta('/', Astro.site),
+  image: imagen,
+  telephone: `+${empresa.whatsapp}`,
+  email: empresa.correo,
+  foundingDate: empresa.inicio.slice(0, 4),
+  address: { '@type': 'PostalAddress', streetAddress: empresa.direccion, addressLocality: empresa.ciudad, addressRegion: empresa.region, addressCountry: 'CL' },
+  areaServed: { '@type': 'AdministrativeArea', name: empresa.region },
+  makesOffer: servicios.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.nombre, url: absoluta(`/${s.ruta}/`, Astro.site) } })),
+};
+const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': [negocio, ...esquemas] });
+---
+<!doctype html>
+<html lang="es-CL" data-paleta={empresa.paleta}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {(!indexar || esVistaPrevia) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
+    <meta name="theme-color" content={tema} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={empresa.nombre} />
+    <meta property="og:title" content={tituloCompartir} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="preconnect" href="https://mindicador.cl" crossorigin />
+    <script type="application/ld+json" is:inline set:html={datos} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body class="bg-marfil font-sans text-lg leading-relaxed text-grafito antialiased">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-marfil focus:px-4 focus:py-3 focus:text-petroleo">Saltar al contenido</a>
+    <BarraIndicadores />
+    <Encabezado />
+    <main id="contenido"><slot /></main>
+    <Pie />
+    {empresa.probarPaletas && <Paletas />}
+    <BotonFlotante />
+    <script>
+      import '../scripts/sitio.js';
+    </script>
+  </body>
+</html>

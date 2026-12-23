@@ -1,0 +1,32 @@
+---
+import BotonWhatsapp from './BotonWhatsapp.astro';
+import Icono from './Icono.astro';
+import { ruta } from '../datos/rutas.js';
+import { servicios } from '../datos/servicios.js';
+---
+<section id="servicios" class="contenedor py-20 md:py-28">
+  <h2 class="titulo md:text-6xl">¿Qué necesita hoy?</h2>
+  <div class="mt-8 lg:mt-12 lg:grid lg:grid-cols-[20rem_1fr] lg:gap-16">
+    <div role="tablist" aria-label="Elija un servicio" class="sticky top-[4.5rem] z-10 -mx-5 grid grid-cols-3 bg-marfil px-5 lg:static lg:mx-0 lg:block lg:self-start lg:border-t lg:border-arena lg:px-0">
+      {servicios.map((s) => (
+        <button id={`tab-${s.id}`} type="button" role="tab" aria-controls={`panel-${s.id}`} data-servicio={s.id} class="min-h-14 border-b-4 border-arena px-1 py-3 text-center text-base font-semibold text-petroleo transition-colors hover:border-ocre active:bg-arena aria-selected:border-ocre aria-selected:bg-petroleo aria-selected:text-marfil lg:min-h-24 lg:w-full lg:border-b lg:px-6 lg:text-left"><span class="lg:hidden">{s.corto}</span><span class="hidden font-serif text-2xl lg:block">{s.pestana}</span><span class="hidden text-base font-normal lg:block">{s.nota}</span></button>
+      ))}
+    </div>
+    <div class="mt-8 grid gap-16 lg:mt-0">
+      {servicios.map((s) => (
+        <div id={`panel-${s.id}`} role="tabpanel" aria-labelledby={`tab-${s.id}`} tabindex="0">
+          <h3 class="text-balance font-serif text-3xl font-semibold leading-tight text-petroleo md:text-4xl">{s.problema}</h3>
+          <p class="mt-4 max-w-2xl">{s.resumen}</p>
+          <h4 class="mt-8 font-semibold text-petroleo">Lo que recibe</h4>
+          <ul class="mt-2 divide-y divide-arena border-y border-arena">
+            {s.recibe.map((r) => <li class="flex gap-4 py-4"><Icono nombre="visto" class="mt-1 h-6 w-6 text-petroleo" />{r}</li>)}
+          </ul>
+          <div class="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <BotonWhatsapp tono="oscuro" mensaje={s.mensaje}>{s.boton}</BotonWhatsapp>
+            <a class="enlace justify-center text-petroleo hover:decoration-petroleo" href={ruta(`/${s.ruta}/`)} aria-label={`Ver más sobre ${s.nombre.toLowerCase()}`}>Ver más</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import BotonWhatsapp from './BotonWhatsapp.astro';
+import { cifras } from '../datos/empresa.js';
+---
+<section id="inicio" class="trama relative -mt-[73px] overflow-hidden bg-petroleo pt-[73px] text-marfil">
+  <canvas id="cifras" class="absolute inset-0 hidden h-full w-full lg:block" aria-hidden="true"></canvas>
+  <div class="contenedor relative grid gap-12 pb-14 pt-11 md:pb-20 md:pt-20 lg:grid-cols-[1.12fr_1fr] lg:items-center lg:gap-14">
+    <div>
+      <h1 class="text-balance font-serif text-[2.6rem] font-medium leading-[1.08] tracking-tight md:text-6xl xl:text-[4.1rem]">Cuentas en orden, <em class="text-ocre">antes</em> de que pregunte el SII o la asamblea.</h1>
+      <p class="mt-6 max-w-xl text-xl leading-relaxed">Revisamos sus impuestos, los fondos de su condominio y la contabilidad de su empresa, para que usted se dedique a lo suyo sin miedo a las multas.</p>
+      <div class="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+        <BotonWhatsapp class="min-h-16 text-xl sm:px-8">Conversar por WhatsApp</BotonWhatsapp>
+        <a class="enlace justify-center hover:text-ocre" href="#servicios">Ver los servicios</a>
+      </div>
+    </div>
+    <div id="cifras-zona" class="relative hidden h-[31rem] lg:block"><button id="cifras-pausa" type="button" hidden aria-label="Pausar animación" class="absolute -bottom-10 right-0 grid h-12 w-12 place-items-center rounded-xs text-marfil/80 transition-colors hover:text-ocre"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path data-icono d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg></button></div>
+  </div>
+  <dl class="relative border-t border-marfil/25 bg-petroleo">
+    <div class="contenedor grid grid-cols-3">
+      {cifras.map((c, i) => (
+        <div class:list={['flex flex-col-reverse justify-end py-6 md:py-8', i === 0 ? 'pr-3' : 'border-l border-marfil/25 pl-3 md:pl-8']}><dt class="text-base leading-snug">{c.texto}</dt><dd class="font-serif text-5xl font-medium tabular-nums text-ocre md:text-6xl"><span data-contador data-desde={c.desde}>{c.valor}</span></dd></div>
+      ))}
+    </div>
+  </dl>
+</section>

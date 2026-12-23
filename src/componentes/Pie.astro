@@ -1,0 +1,16 @@
+---
+import Logo from './Logo.astro';
+import { empresa, enlaceWhatsapp, saludo } from '../datos/empresa.js';
+import { ruta } from '../datos/rutas.js';
+import { servicios } from '../datos/servicios.js';
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${empresa.direccion}, ${empresa.ciudad}`)}`;
+const enlace = 'flex min-h-12 items-center underline underline-offset-4 hover:text-ocre';
+---
+<footer class="bg-petroleo text-marfil">
+  <div class="contenedor grid gap-8 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div><p class="flex items-center gap-3 font-serif text-3xl font-semibold"><Logo /></p><p class="mt-3">Contabilidad y auditoría en {empresa.ciudad}.</p></div>
+    <nav aria-label="Servicios"><h2 class="font-semibold text-ocre">Servicios</h2>{servicios.map((s) => <a class={enlace} href={ruta(`/${s.ruta}/`)}>{s.nombre}</a>)}</nav>
+    <div><h2 class="font-semibold text-ocre">Oficina</h2><a class={enlace} href={mapa} target="_blank" rel="noopener">{empresa.direccion}, {empresa.ciudad}</a><p>{empresa.region}</p>{empresa.horario && <p class="mt-2">{empresa.horario}</p>}</div>
+    <div><h2 class="font-semibold text-ocre">Contacto</h2><a class={enlace} href={enlaceWhatsapp(saludo)}>WhatsApp</a><a class={`${enlace} break-all`} href={`mailto:${empresa.correo}`}>{empresa.correo}</a></div>
+  </div>
+</footer>

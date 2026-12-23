@@ -1,0 +1,24 @@
+---
+import { hitos } from '../datos/empresa.js';
+---
+<section id="trayectoria" class="trama bg-petroleo text-marfil">
+  <div class="contenedor py-20 md:py-28">
+    <div class="flex items-end justify-between gap-12 lg:border-b lg:border-marfil/25">
+      <h2 class="max-w-2xl text-balance font-serif text-4xl font-medium leading-tight md:text-6xl lg:pb-12">Las leyes cambian. La oficina sigue en La Serena.</h2>
+      <svg class="faro plano hidden h-64 w-auto shrink-0 lg:block" viewBox="0 0 300 330" fill="none" aria-hidden="true"><path class="luz fill-ocre" style="--i:0" d="M136 52h28v26h-28z"/><g class="stroke-marfil/60"><path class="trazo" pathLength="1" d="M10 328V252H290V328M0 328H300M10 262H290M52 252V212H248V252M52 222H248"/><path class="trazo t2" pathLength="1" d="M112 212L128 96H172L188 212M120 90h60v6h-60zM132 90V50H168V90M150 50V90M128 50L150 28L172 50zM150 28V10"/><path class="trazo t3" pathLength="1" d="M30 328V296a14 14 0 0 1 28 0V328M80 328V296a14 14 0 0 1 28 0V328M136 328V292a14 14 0 0 1 28 0V328M192 328V296a14 14 0 0 1 28 0V328M242 328V296a14 14 0 0 1 28 0V328M144 120h12v16h-12zM144 164h12v16h-12z"/></g></svg>
+    </div>
+    <div class="relative mt-14 lg:mt-20">
+      <span class="riel absolute bottom-0 left-[11.5px] top-1 w-px bg-ocre lg:bottom-auto lg:left-0 lg:right-0 lg:top-[11.5px] lg:h-px lg:w-auto" aria-hidden="true"></span>
+      <ol class="relative lg:grid lg:grid-cols-4">
+        {hitos.map((h) => (
+          <li class="hito relative pb-12 pl-12 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-12">
+            <span class="absolute left-0 top-1 grid h-6 w-6 place-items-center border border-ocre bg-petroleo lg:top-0" aria-hidden="true"><span class="h-2 w-2 bg-ocre"></span></span>
+            <p class="font-serif text-4xl font-medium leading-none text-ocre">{h.cuando}</p>
+            <h3 class="mt-4 text-xl font-semibold">{h.titulo}</h3>
+            <p class="mt-2">{h.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

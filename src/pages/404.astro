@@ -1,0 +1,15 @@
+---
+import { ruta } from '../datos/rutas.js';
+import { servicios } from '../datos/servicios.js';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Página no encontrada | Ceatri" descripcion="Esta página no existe o cambió de lugar." indexar={false}>
+  <section class="contenedor py-24 md:py-32">
+    <h1 class="titulo md:text-6xl">Esta página no existe</h1>
+    <p class="mt-5 max-w-xl">Puede que el enlace haya cambiado. Estos son nuestros servicios:</p>
+    <ul class="mt-6 max-w-xl divide-y divide-arena border-y border-arena">
+      {servicios.map((s) => <li><a class="enlace min-h-16 text-petroleo hover:decoration-petroleo" href={ruta(`/${s.ruta}/`)}>{s.nombre}</a></li>)}
+      <li><a class="enlace min-h-16 text-petroleo hover:decoration-petroleo" href={ruta('/')}>Volver al inicio</a></li>
+    </ul>
+  </section>
+</Base>

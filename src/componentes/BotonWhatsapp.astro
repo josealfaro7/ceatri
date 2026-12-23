@@ -1,0 +1,6 @@
+---
+import Icono from './Icono.astro';
+import { enlaceWhatsapp, saludo } from '../datos/empresa.js';
+const { mensaje = saludo, tono = 'acento', class: clase = '' } = Astro.props;
+---
+<a class:list={['boton', tono === 'acento' ? 'boton-acento' : 'boton-oscuro', clase]} href={enlaceWhatsapp(mensaje)}><Icono nombre="whatsapp" /><slot /></a>

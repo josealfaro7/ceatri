@@ -1,0 +1,36 @@
+---
+import Icono from './Icono.astro';
+import { testimonios } from '../datos/empresa.js';
+import { fuentes } from '../datos/servicios.js';
+const { titulo, preguntas, citas } = Astro.props;
+---
+<section id="respaldo" class="contenedor py-20 md:py-28">
+  {testimonios.length > 0 && (
+    <div>
+      <h2 class="titulo">Lo que dicen nuestros clientes</h2>
+      <div class="mb-20 mt-10 grid gap-10 border-t border-petroleo pt-10 md:grid-cols-2 md:gap-16">
+        {testimonios.map((t) => <figure><blockquote class="font-serif text-2xl italic leading-snug text-petroleo">{t.texto}</blockquote><figcaption class="mt-4 text-base">{t.nombre}, {t.rol}</figcaption></figure>)}
+      </div>
+    </div>
+  )}
+  <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-8">
+      <h2 class="titulo">{titulo}</h2>
+      <div class="mt-8 divide-y divide-arena border-y border-arena">
+        {preguntas.map((p, i) => (
+          <details open={i === 0}>
+            <summary class="flex min-h-20 cursor-pointer items-center justify-between gap-6 py-5 text-xl font-semibold leading-snug text-petroleo decoration-ocre decoration-2 underline-offset-8 hover:underline">{p.pregunta}<Icono nombre="mas" class="mas h-7 w-7" /></summary>
+            <div class="max-w-[62ch] pb-7">{p.respuesta}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+    <aside class="lg:col-span-4 lg:pt-3">
+      <h2 class="font-serif text-2xl font-semibold leading-tight text-petroleo">Compruébelo usted</h2>
+      <p class="mt-3">Trabajamos con las reglas oficiales. Aquí están, por si quiere leerlas.</p>
+      <ul class="mt-5 divide-y divide-arena border-y border-arena">
+        {citas.map((c) => <li><a class="group block py-5" href={fuentes[c].url} target="_blank" rel="noopener"><span class="font-semibold text-petroleo underline decoration-ocre decoration-2 underline-offset-8 group-hover:decoration-petroleo">{fuentes[c].nombre}</span><span class="mt-2 block text-base">{fuentes[c].nota}</span></a></li>)}
+      </ul>
+    </aside>
+  </div>
+</section>

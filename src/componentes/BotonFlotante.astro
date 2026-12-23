@@ -1,0 +1,5 @@
+---
+import Icono from './Icono.astro';
+import { enlaceWhatsapp, saludo } from '../datos/empresa.js';
+---
+<a id="flotante" data-oculto aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-xs border border-petroleo bg-ocre text-petroleo shadow-[0_6px_16px_rgba(0,0,0,.25)] active:bg-marfil lg:hidden" href={enlaceWhatsapp(saludo)}><Icono nombre="whatsapp" /></a>

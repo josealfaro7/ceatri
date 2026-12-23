@@ -1,0 +1,91 @@
+---
+import Asistente from '../componentes/Asistente.astro';
+import BotonWhatsapp from '../componentes/BotonWhatsapp.astro';
+import Icono from '../componentes/Icono.astro';
+import Respaldo from '../componentes/Respaldo.astro';
+import { absoluta, ruta } from '../datos/rutas.js';
+import { fuentes, servicios } from '../datos/servicios.js';
+import Base from '../layouts/Base.astro';
+
+export const getStaticPaths = () => servicios.map((s) => ({ params: { servicio: s.ruta }, props: { s } }));
+
+const { s } = Astro.props;
+const p = s.pagina;
+const otros = servicios.filter((o) => o.id !== s.id);
+const url = (camino) => absoluta(camino, Astro.site);
+const esquemas = [
+  { '@type': 'Service', name: s.nombre, description: p.descripcion, url: url(`/${s.ruta}/`), provider: { '@id': url('/#empresa') }, areaServed: { '@type': 'AdministrativeArea', name: 'Región de Coquimbo' } },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: url('/') }, { '@type': 'ListItem', position: 2, name: s.nombre, item: url(`/${s.ruta}/`) }] },
+  { '@type': 'FAQPage', mainEntity: p.preguntas.map((q) => ({ '@type': 'Question', name: q.pregunta, acceptedAnswer: { '@type': 'Answer', text: q.respuesta } })) },
+];
+---
+<Base titulo={`${p.titulo} | Ceatri`} descripcion={p.descripcion} esquemas={esquemas}>
+  <section id="inicio" class="trama relative -mt-[73px] bg-petroleo pt-[73px] text-marfil">
+    <div class="contenedor pb-16 pt-6 md:pb-24 md:pt-10">
+      <nav aria-label="Ruta" class="text-base"><ol class="flex flex-wrap items-center gap-x-3"><li><a class="inline-flex min-h-12 items-center underline underline-offset-4 hover:text-ocre" href={ruta('/')}>Inicio</a></li><li aria-hidden="true">/</li><li aria-current="page">{s.nombre}</li></ol></nav>
+      <div class="mt-6 grid grid-cols-1 gap-10 md:mt-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <div class="lg:col-span-7">
+          <h1 class="text-balance font-serif text-[2.6rem] font-medium leading-[1.08] tracking-tight md:text-6xl xl:text-7xl">{p.titulo}</h1>
+          <p class="mt-6 max-w-xl text-balance font-serif text-2xl italic leading-snug text-ocre md:text-3xl">{p.encabezado}</p>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-xl leading-relaxed">{p.bajada}</p>
+          <BotonWhatsapp mensaje={s.mensaje} class="mt-7 w-full">{s.boton}</BotonWhatsapp>
+          <a class="enlace mt-2 w-full justify-center hover:text-ocre" href="#asistente">Llenar el formulario</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor grid grid-cols-1 gap-10 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+    <h2 class="titulo lg:col-span-5">{p.senales.titulo}</h2>
+    <ul class="divide-y divide-arena border-y border-arena text-xl leading-snug lg:col-span-7">
+      {p.senales.lista.map((x) => <li class="flex gap-4 py-5"><Icono nombre="visto" class="h-7 w-7 text-petroleo" />{x}</li>)}
+    </ul>
+  </section>
+
+  <section class="border-t border-arena">
+    <div class="contenedor grid grid-cols-1 gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2 class="titulo">{p.detalle.titulo}</h2>
+        <p class="mt-5 max-w-2xl">{p.detalle.texto}</p>
+        <dl class="mt-8 border-t border-petroleo">
+          {p.detalle.filas.map(([a, b]) => <div class="grid gap-1 border-b border-arena py-5 sm:grid-cols-[12rem_1fr] sm:gap-6"><dt class="font-semibold text-petroleo">{a}</dt><dd>{b}</dd></div>)}
+        </dl>
+      </div>
+      <aside class="bg-petroleo p-7 text-marfil md:p-9 lg:col-span-5 lg:self-start">
+        <h2 class="text-balance font-serif text-3xl font-medium leading-tight">{p.aparte.titulo}</h2>
+        <p class="mt-4">{p.aparte.texto}</p>
+        <dl class="mt-6 divide-y divide-marfil/25 border-y border-marfil/25">
+          {p.aparte.filas.map(([a, b]) => <div class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline sm:grid-cols-[7.5rem_minmax(0,1fr)] gap-4 py-4"><dt class="font-serif text-2xl text-ocre">{a}</dt><dd class="leading-snug">{b}</dd></div>)}
+        </dl>
+        {p.aparte.cierre && <p class="mt-5 text-base">{p.aparte.cierre}</p>}
+        {p.aparte.fuente && <a class="mt-2 inline-flex min-h-12 items-center text-base underline underline-offset-4 hover:text-ocre" href={fuentes[p.aparte.fuente].url} target="_blank" rel="noopener">Fuente: {fuentes[p.aparte.fuente].nota}</a>}
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-arena">
+    <div class="contenedor grid grid-cols-1 gap-10 py-20 md:py-28 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="titulo">Lo que recibe</h2>
+        <ul class="mt-6 divide-y divide-arena border-y border-arena">{s.recibe.map((x) => <li class="flex gap-4 py-4"><Icono nombre="visto" class="mt-1 h-6 w-6 text-petroleo" />{x}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="titulo">Tenga esto a mano</h2>
+        <ul class="mt-6 divide-y divide-arena border-y border-arena">{p.tener.map((x) => <li class="py-4">{x}</li>)}</ul>
+        <p class="mt-5">Si le falta algo, escríbanos igual. Lo vemos juntos.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="border-t border-arena"><Respaldo titulo="Preguntas frecuentes" preguntas={p.preguntas} citas={p.fuentes} /></div>
+
+  <Asistente servicio={s.id} />
+
+  <nav aria-label="Otros servicios" class="contenedor grid md:grid-cols-2">
+    {otros.map((o, i) => (
+      <a class:list={['group flex items-center justify-between gap-6 border-arena py-10 md:py-14', i === 0 ? 'border-b md:border-b-0 md:border-r md:pr-10' : 'md:pl-10']} href={ruta(`/${o.ruta}/`)}><span><span class="block font-serif text-3xl font-semibold text-petroleo decoration-ocre decoration-2 underline-offset-8 group-hover:underline">{o.nombre}</span><span class="mt-2 block">{o.problema}</span></span><Icono nombre="flecha" class="h-8 w-8 text-petroleo transition-transform group-hover:translate-x-1" /></a>
+    ))}
+  </nav>
+</Base>

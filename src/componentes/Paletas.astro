@@ -1,0 +1,8 @@
+---
+import { paletas } from '../datos/empresa.js';
+---
+<div id="paletas" role="group" aria-label="Probar paleta de colores" class="fixed bottom-5 left-5 z-30 flex border-2 border-marfil bg-marfil text-base text-petroleo shadow-[0_6px_16px_rgba(0,0,0,.22)] lg:bottom-auto lg:left-auto lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:flex-col">
+  {paletas.map((p) => (
+    <button type="button" data-paleta-opcion={p.id} data-tema={p.fondo} aria-pressed="false" aria-label={`Paleta ${p.nombre}`} class="flex h-12 min-w-12 items-center justify-center gap-2 px-3 aria-pressed:bg-petroleo aria-pressed:font-semibold aria-pressed:text-marfil lg:justify-start"><span class="flex h-6 w-6 overflow-hidden rounded-full border border-marfil" aria-hidden="true"><span class="w-1/2" style={`background:${p.fondo}`}></span><span class="w-1/2" style={`background:${p.acento}`}></span></span><span class="hidden sm:inline lg:hidden xl:inline">{p.nombre}</span></button>
+  ))}
+</div>
